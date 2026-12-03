@@ -1,0 +1,27 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141416">
+{{ $iconVersion := substr (sha256 (readFile "static/favicon-96x96.png")) 0 8 }}
+{{ if .IsHome }}
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ .Description }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "web-app-manifest-512x512.png" | absURL }}?v={{ $iconVersion }}">
+{{ else }}
+  <title>{{ replace (T "notFoundTitle") "\n" " " }} · {{ site.Title }}</title>
+  <meta name="robots" content="noindex">
+{{ end }}
+<link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="{{ "favicon.ico" | relURL }}?v={{ $iconVersion }}">
+<link rel="icon" type="image/png" sizes="96x96" href="{{ "favicon-96x96.png" | relURL }}?v={{ $iconVersion }}">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v={{ $iconVersion }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}?v={{ $iconVersion }}">
+{{ $theme := resources.Get "js/theme.js" | minify }}
+<script>{{ $theme.Content | safeJS }}</script>
+{{ $css := resources.Get "css/home.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">

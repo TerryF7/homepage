@@ -1,0 +1,8 @@
+{{ define "main" }}
+<section class="tile" aria-labelledby="missing-heading">
+  <div class="tile-inner">
+    <h1 id="missing-heading" class="hero-title">{{ range $index, $line := split (T "notFoundTitle") "\n" }}{{ if $index }}<br>{{ end }}{{ $line }}{{ end }}</h1>
+    <a class="btn-primary missing-cta" href="{{ site.Home.RelPermalink }}">{{ T "backHome" }}</a>
+  </div>
+</section>
+{{ end }}

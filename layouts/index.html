@@ -1,0 +1,59 @@
+{{ define "main" }}
+{{ $portrait := resources.Get "avatar.png" }}
+{{ $fallback := $portrait.Resize "256x webp q90" }}
+{{ $sources := slice }}
+{{ range slice 256 512 768 1024 }}
+  {{ $image := $portrait.Resize (printf "%dx webp q90" .) }}
+  {{ $sources = $sources | append (printf "%s %dw" $image.RelPermalink $image.Width) }}
+{{ end }}
+
+<section class="tile" aria-labelledby="profile-name">
+  <div class="tile-inner">
+    <div class="hero-copy">
+      <h1 id="profile-name" class="hero-title">{{ .Title }}</h1>
+      <div class="hero-lead">{{ .Content }}</div>
+    </div>
+
+    <div class="hero-portrait">
+      <img class="hero-avatar"
+           src="{{ $fallback.RelPermalink }}"
+           srcset="{{ delimit $sources ", " }}"
+           sizes="(max-width: 640px) 208px, (max-width: 1068px) 236px, 256px"
+           width="{{ $fallback.Width }}"
+           height="{{ $fallback.Height }}"
+           alt=""
+           fetchpriority="high">
+    </div>
+
+    <ul class="hero-links" aria-label="{{ T "linksLabel" }}">
+      {{ if site.Params.showResume }}
+        {{ if site.Params.showChineseResume }}
+          <li>
+            <details class="resume-menu">
+              <summary class="hero-link-pill">{{ partial "icon.html" "resume" }}{{ T "resume" }}</summary>
+              <div class="resume-options">
+                <a href="{{ .Params.resume | relURL }}" hreflang="en" aria-label="EN – English résumé">EN</a>
+                <a href="{{ .Params.resumeZh | relURL }}" hreflang="zh-Hans" aria-label="CN – Chinese résumé">CN</a>
+              </div>
+            </details>
+          </li>
+        {{ else }}
+          <li><a class="hero-link-pill" href="{{ .Params.resume | relURL }}">{{ partial "icon.html" "resume" }}{{ T "resume" }}</a></li>
+        {{ end }}
+      {{ end }}
+      <li><a class="hero-link-pill" href="mailto:{{ site.Params.email }}">{{ partial "icon.html" "email" }}{{ T "email" }}</a></li>
+      {{ range site.Params.profiles }}
+        <li>
+          <a class="hero-link-pill" href="{{ .url }}" rel="me">
+            {{ partial "icon.html" .name }}{{ .name }}
+          </a>
+        </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ if and site.Params.showResume site.Params.showChineseResume }}
+  {{ $menuScript := resources.Get "js/resume-menu.js" | minify }}
+  <script>{{ $menuScript.Content | safeJS }}</script>
+{{ end }}
+{{ end }}
