@@ -5,8 +5,11 @@
   let closeTimer;
 
   menu.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse") return;
     clearTimeout(closeTimer);
+    if (event.pointerType !== "mouse") {
+      openedByHover = false;
+      return;
+    }
     if (!menu.open) {
       menu.open = true;
       openedByHover = true;

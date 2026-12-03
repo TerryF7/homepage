@@ -1,8 +1,13 @@
-{{ $avatar := (resources.Get "avatar.png").Resize "64x64 webp q90" }}
+{{ $avatar := resources.Get "avatar.png" }}
 <header class="global-nav">
   <div class="global-nav-inner">
     <a class="global-nav-brand" href="{{ site.Home.RelPermalink }}">
-      <span class="brand-avatar-frame"><img class="brand-avatar" src="{{ $avatar.RelPermalink }}" width="20" height="20" alt=""></span>
+      <span class="brand-avatar-frame">
+        <img class="brand-avatar" width="20" height="20" alt=""
+             src="{{ ($avatar.Resize "20x webp q90").RelPermalink }}"
+             srcset="{{ ($avatar.Resize "40x webp q90").RelPermalink }} 2x,
+                     {{ ($avatar.Resize "64x webp q90").RelPermalink }} 3.2x">
+      </span>
       <span>{{ site.Title }}</span>
       <span class="sr-only"> · {{ T "homeLabel" }}</span>
     </a>

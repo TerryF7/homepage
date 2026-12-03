@@ -1,8 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="text-scale" content="scale">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141416">
+<meta name="theme-color" content="#ffffff">
 {{ $iconVersion := substr (sha256 (readFile "static/favicon-96x96.png")) 0 8 }}
 {{ if .IsHome }}
   <title>{{ site.Title }}</title>
@@ -21,7 +22,5 @@
 <link rel="icon" type="image/png" sizes="96x96" href="{{ "favicon-96x96.png" | relURL }}?v={{ $iconVersion }}">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v={{ $iconVersion }}">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}?v={{ $iconVersion }}">
-{{ $theme := resources.Get "js/theme.js" | minify }}
-<script>{{ $theme.Content | safeJS }}</script>
 {{ $css := resources.Get "css/home.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}">

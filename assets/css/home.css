@@ -129,7 +129,7 @@ body {
   background-color: var(--page-bg);
   color: var(--text-primary);
   font-family: var(--font-text);
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 400;
   line-height: 1.47;
   letter-spacing: -0.374px;
@@ -218,7 +218,7 @@ ul {
 }
 
 .global-nav-inner {
-  height: 44px;
+  min-height: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -232,7 +232,7 @@ ul {
   min-height: 30px;
   color: var(--text-primary);
   font-family: var(--font-text);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.12px;
@@ -338,7 +338,7 @@ ul {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: 56px;
+  font-size: 3.5rem;
   font-weight: 600;
   line-height: 1.07;
   letter-spacing: -0.28px;
@@ -350,7 +350,7 @@ ul {
   margin-top: var(--space-sm);
   color: var(--hero-lead);
   font-family: var(--font-display);
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 400;
   line-height: 1.14;
   letter-spacing: 0.196px;
@@ -399,7 +399,7 @@ ul {
   background-color: var(--color-primary);
   color: var(--color-on-primary);
   border: 1px solid var(--color-primary);
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.24;
   letter-spacing: -0.374px;
 }
@@ -412,7 +412,7 @@ ul {
   background-color: var(--pill-bg);
   color: var(--text-primary);
   border: 1px solid var(--pill-border);
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.29;
   letter-spacing: -0.224px;
 }
@@ -470,7 +470,7 @@ ul {
   justify-content: center;
   min-height: 30px;
   border-radius: 10px;
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .resume-options a:is(:hover, :focus-visible) { background: var(--nav-tool-hover-bg); }
 
@@ -516,7 +516,7 @@ ul {
   border-top: 1px solid var(--footer-hairline);
   color: var(--text-muted);
   font-family: var(--font-text);
-  font-size: 12px;
+  font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.33;
   letter-spacing: -0.12px;
@@ -548,13 +548,13 @@ ul {
 
 @media (max-width: 1068px) {
   .hero-title {
-    font-size: 40px;
+    font-size: 2.5rem;
     line-height: 1.1;
     letter-spacing: 0;
   }
 
   .hero-lead {
-    font-size: 24px;
+    font-size: 1.5rem;
     line-height: 1.2;
   }
 
@@ -590,19 +590,19 @@ ul {
   }
 
   .hero-title {
-    font-size: 34px;
+    font-size: 2.125rem;
     line-height: 1.12;
     letter-spacing: -0.374px;
   }
 
   .hero-lead {
-    font-size: 21px;
+    font-size: 1.3125rem;
     line-height: 1.24;
   }
 
   .hero-links {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     width: min(100%, 296px);
   }
 
@@ -619,12 +619,12 @@ ul {
 
 @media (max-width: 419px) {
   .hero-title {
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.14;
     letter-spacing: 0;
   }
 
   .hero-lead {
-    font-size: 19px;
+    font-size: 1.1875rem;
   }
 }

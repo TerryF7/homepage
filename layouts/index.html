@@ -2,7 +2,7 @@
 {{ $portrait := resources.Get "avatar.png" }}
 {{ $fallback := $portrait.Resize "256x webp q90" }}
 {{ $sources := slice }}
-{{ range slice 256 512 768 1024 }}
+{{ range slice 208 256 416 512 624 768 1024 }}
   {{ $image := $portrait.Resize (printf "%dx webp q90" .) }}
   {{ $sources = $sources | append (printf "%s %dw" $image.RelPermalink $image.Width) }}
 {{ end }}
