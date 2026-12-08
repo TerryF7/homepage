@@ -5,7 +5,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
 
 [params]
   email = "me@terryfeng.com"
-  showResume = true
+  showResume = false
   showChineseResume = true # Additional link when showResume is enabled.
   [[params.profiles]]
     name = "GitHub"

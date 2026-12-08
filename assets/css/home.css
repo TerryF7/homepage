@@ -27,7 +27,6 @@
     "Helvetica Neue", sans-serif;
 
   /* Radii */
-  --radius-sm: 8px;
   --radius-pill: 9999px;
   --radius-full: 50%;
 
@@ -41,11 +40,11 @@
   --space-section: 80px;
 
   /* Signature Product Shadow (only shadow in the system) */
-  --shadow-product: 3px 5px 30px 0 rgba(0, 0, 0, 0.22);
+  --shadow-product: 0 12px 32px -16px rgba(29, 29, 31, 0.24);
 
   /* Layout */
   --container-max: 980px;
-  --gutter: 24px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
 
   /* Light appearance */
   --nav-bg: rgba(255, 255, 255, 0.92);
@@ -56,7 +55,7 @@
   --nav-border: transparent;
   --page-bg: var(--color-canvas-parchment);
 
-  --hero-lead: var(--color-ink-muted-80);
+  --hero-lead: #5c5c62;
   --hero-portrait-border: transparent;
   --hero-portrait-shadow: var(--shadow-product);
   --pill-bg: var(--color-canvas);
@@ -81,7 +80,7 @@
     --nav-border: rgba(255, 255, 255, 0.06);
     --page-bg: #141416;
 
-    --hero-lead: #98989d;
+    --hero-lead: #b5b5bd;
     --hero-portrait-border: rgba(255, 255, 255, 0.14);
     --hero-portrait-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
     --pill-bg: #242426;
@@ -103,7 +102,7 @@
   --nav-border: rgba(255, 255, 255, 0.06);
   --page-bg: #141416;
 
-  --hero-lead: #98989d;
+  --hero-lead: #b5b5bd;
   --hero-portrait-border: rgba(255, 255, 255, 0.14);
   --hero-portrait-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
   --pill-bg: #242426;
@@ -132,7 +131,7 @@ body {
   font-size: 1.0625rem;
   font-weight: 400;
   line-height: 1.47;
-  letter-spacing: -0.374px;
+  letter-spacing: normal;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -165,7 +164,7 @@ ul {
 
 :is(a, button, summary):focus-visible {
   outline: 2px solid var(--color-primary-focus);
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 
 ::selection {
@@ -218,7 +217,7 @@ ul {
 }
 
 .global-nav-inner {
-  min-height: 44px;
+  min-height: 3.5rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -229,14 +228,12 @@ ul {
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  min-height: 30px;
+  min-height: 44px;
   color: var(--text-primary);
   font-family: var(--font-text);
-  font-size: 0.75rem;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.12px;
-  opacity: 0.92;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -263,20 +260,19 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 30px;
-  min-height: 30px;
-  margin-right: -8px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   background-color: transparent;
   color: var(--icon-color);
   cursor: pointer;
 }
 
 .nav-tool svg {
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   flex: none;
 }
 
@@ -319,7 +315,7 @@ ul {
   flex: 1 0 auto;
   display: flex;
   align-items: center;
-  padding-block: 64px var(--space-section);
+  padding-block: clamp(3rem, 9vh, 6rem);
 }
 
 .tile-inner {
@@ -330,36 +326,36 @@ ul {
   text-align: center;
 }
 
+.profile-layout {
+  gap: 2rem;
+}
+
 .hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  min-width: 0;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: 3.5rem;
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
   font-weight: 600;
-  line-height: 1.07;
-  letter-spacing: -0.28px;
-  color: var(--text-primary);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .hero-lead {
-  margin-top: var(--space-sm);
+  margin-top: 0.65em;
   color: var(--hero-lead);
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 400;
-  line-height: 1.14;
-  letter-spacing: 0.196px;
+  font-size: clamp(1.125rem, 1rem + 0.75vw, 1.625rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
 }
 
 .hero-portrait {
-  margin-top: 40px;
-  width: 256px;
-  height: 256px;
+  width: min(100%, 16rem);
+  aspect-ratio: 1;
   border-radius: var(--radius-full);
   background-color: var(--color-avatar-bg);
   border: 1px solid var(--hero-portrait-border);
@@ -369,12 +365,11 @@ ul {
 }
 
 .hero-links {
-  margin-top: 40px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 0.5rem;
 }
 
 .hero-links li {
@@ -407,20 +402,26 @@ ul {
 .hero-link-pill {
   width: 100%;
   gap: 7px;
-  min-height: 40px;
-  padding: 9px 18px;
+  min-height: 44px;
+  padding: 0.65rem 0.95rem;
   background-color: var(--pill-bg);
   color: var(--text-primary);
   border: 1px solid var(--pill-border);
   font-size: 0.875rem;
   line-height: 1.29;
-  letter-spacing: -0.224px;
+  font-weight: 500;
+  letter-spacing: normal;
+}
+
+.contact-primary {
+  color: var(--color-on-primary);
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .hero-link-pill svg {
-  width: 15px;
-  height: 15px;
-  color: var(--icon-color);
+  width: 1rem;
+  height: 1rem;
   flex: none;
 }
 
@@ -479,20 +480,18 @@ ul {
 }
 
 @media (hover: hover) {
-  .btn-primary:hover {
+  .btn-primary:hover,
+  .contact-primary:hover {
     background-color: var(--color-primary-focus);
     border-color: var(--color-primary-focus);
   }
 
-  .hero-link-pill:hover {
+  .hero-link-pill:not(.contact-primary):hover {
     background-color: var(--pill-hover-bg);
     border-color: var(--pill-hover-bg);
     color: var(--color-on-primary);
   }
 
-  .hero-link-pill:hover svg {
-    color: var(--color-on-primary);
-  }
 }
 
 /* 404 */
@@ -508,7 +507,7 @@ ul {
 }
 
 .site-footer-inner {
-  text-align: center;
+  text-align: start;
 }
 
 .site-footer-copy {
@@ -519,7 +518,7 @@ ul {
   font-size: 0.75rem;
   font-weight: 400;
   line-height: 1.33;
-  letter-spacing: -0.12px;
+  letter-spacing: 0.01em;
 }
 
 /* Motion */
@@ -527,8 +526,7 @@ ul {
   .global-nav-brand,
   .nav-tool,
   .btn-primary,
-  .hero-link-pill,
-  .hero-link-pill svg {
+  .hero-link-pill {
     transition:
       background-color 0.16s ease,
       border-color 0.16s ease,
@@ -540,91 +538,42 @@ ul {
   .btn-primary:active,
   .hero-link-pill:active,
   .nav-tool:active {
-    transform: scale(0.95);
+    transform: scale(0.97);
+    transition-duration: 60ms;
   }
 }
 
-/* Responsive layout */
+/* A pressed control stays legible even when motion is disabled. */
+:is(.hero-link-pill, .btn-primary, .nav-tool):active {
+  opacity: 0.8;
+}
 
-@media (max-width: 1068px) {
-  .hero-title {
-    font-size: 2.5rem;
-    line-height: 1.1;
-    letter-spacing: 0;
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .global-nav {
+    background-color: var(--page-bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .hero-link-pill,
+  .global-nav {
+    border-color: currentColor;
   }
 
-  .hero-lead {
-    font-size: 1.5rem;
-    line-height: 1.2;
+  .hero-lead,
+  .site-footer-copy {
+    color: var(--text-primary);
   }
+}
 
+@media (max-width: 44rem) {
   .hero-portrait {
-    width: 236px;
-    height: 236px;
-  }
-}
-
-@media (max-width: 833px) {
-  .nav-tool {
-    min-width: 44px;
-    min-height: 44px;
-    margin-right: -15px;
+    width: min(100%, 13rem);
   }
 
-  .tile {
-    padding-block: 56px 64px;
-  }
-}
-
-@media (max-width: 640px) {
-  :root {
-    --gutter: 20px;
-  }
-
-  .nav-tool {
-    margin-right: -13px;
-  }
-
-  .tile {
-    padding-block: var(--space-xxl);
-  }
-
-  .hero-title {
-    font-size: 2.125rem;
-    line-height: 1.12;
-    letter-spacing: -0.374px;
-  }
-
-  .hero-lead {
-    font-size: 1.3125rem;
-    line-height: 1.24;
-  }
-
-  .hero-links {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-    width: min(100%, 296px);
-  }
-
-  .hero-link-pill {
-    min-height: 44px;
-    padding: 10px 16px;
-  }
-
-  .hero-portrait {
-    width: 208px;
-    height: 208px;
-  }
-}
-
-@media (max-width: 419px) {
-  .hero-title {
-    font-size: 1.75rem;
-    line-height: 1.14;
-    letter-spacing: 0;
-  }
-
-  .hero-lead {
-    font-size: 1.1875rem;
+  .site-footer-inner {
+    text-align: center;
   }
 }
