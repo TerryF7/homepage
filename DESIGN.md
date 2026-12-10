@@ -38,7 +38,7 @@ typography:
     fontSize: 40px
     fontWeight: 600
     lineHeight: 1.1
-    letterSpacing: 0
+    letterSpacing: 0px
   display-md:
     fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
     fontSize: 34px
@@ -56,7 +56,7 @@ typography:
     fontSize: 24px
     fontWeight: 300
     lineHeight: 1.5
-    letterSpacing: 0
+    letterSpacing: 0px
   tagline:
     fontFamily: "SF Pro Display, system-ui, -apple-system, sans-serif"
     fontSize: 21px
@@ -80,7 +80,7 @@ typography:
     fontSize: 17px
     fontWeight: 400
     lineHeight: 2.41
-    letterSpacing: 0
+    letterSpacing: 0px
   caption:
     fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
     fontSize: 14px
@@ -98,7 +98,7 @@ typography:
     fontSize: 18px
     fontWeight: 300
     lineHeight: 1.0
-    letterSpacing: 0
+    letterSpacing: 0px
   button-utility:
     fontFamily: "SF Pro Text, system-ui, -apple-system, sans-serif"
     fontSize: 14px
