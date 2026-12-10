@@ -7,7 +7,7 @@
   {{ $sources = $sources | append (printf "%s %dw" $image.RelPermalink $image.Width) }}
 {{ end }}
 
-<section class="tile" aria-labelledby="profile-name">
+<section class="tile profile-tile" aria-labelledby="profile-name">
   <div class="tile-inner profile-layout">
     <div class="hero-copy">
       <h1 id="profile-name" class="hero-title">{{ .Title }}</h1>
@@ -18,7 +18,7 @@
       <img class="hero-avatar"
            src="{{ $fallback.RelPermalink }}"
            srcset="{{ delimit $sources ", " }}"
-           sizes="(max-width: 44rem) 13rem, 16rem"
+           sizes="(orientation: landscape) and (pointer: coarse) and (max-height: 32rem) clamp(2rem, 100svh - 14rem, 9rem), (max-width: 44rem) 13rem, 16rem"
            width="{{ $fallback.Width }}"
            height="{{ $fallback.Height }}"
            alt=""

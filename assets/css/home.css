@@ -740,6 +740,25 @@ ul {
   }
 }
 
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 32rem) {
+  .profile-tile {
+    padding-block: 2svh;
+  }
+
+  .profile-layout {
+    gap: 2svh;
+  }
+
+  .hero-lead {
+    margin-top: 0.25em;
+  }
+
+  .hero-portrait {
+    /* Reserve vertical space for the navigation, profile text and contact links. */
+    width: clamp(2rem, 100svh - 14rem, 9rem);
+  }
+}
+
 @media (max-width: 30rem) {
   .hero-links:has(> li:nth-child(4)) {
     display: grid;
