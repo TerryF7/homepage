@@ -5,4 +5,4 @@ resume: resume-en.pdf
 resumeZh: resume-zh.pdf
 ---
 
-MSAI | NTU
+MSAI @ NTU

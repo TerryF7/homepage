@@ -12,9 +12,11 @@
       <span class="sr-only"> · {{ T "homeLabel" }}</span>
     </a>
 
-    <button class="nav-tool theme-switch" type="button" data-theme-switch>
-      <span class="switch-to-dark" title="{{ T "switchDark" }}">{{ partial "icon.html" "moon" }}<span class="sr-only">{{ T "switchDark" }}</span></span>
-      <span class="switch-to-light" title="{{ T "switchLight" }}">{{ partial "icon.html" "sun" }}<span class="sr-only">{{ T "switchLight" }}</span></span>
+    <button class="nav-tool theme-switch" type="button" data-theme-switch
+            aria-label="{{ T "switchDark" }}" title="{{ T "switchDark" }}"
+            data-label-dark="{{ T "switchDark" }}" data-label-light="{{ T "switchLight" }}">
+      <span class="theme-icon switch-to-dark" aria-hidden="true">{{ partial "icon.html" "moon" }}</span>
+      <span class="theme-icon switch-to-light" aria-hidden="true">{{ partial "icon.html" "sun" }}</span>
     </button>
   </div>
 </header>

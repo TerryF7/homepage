@@ -18,13 +18,29 @@
   }
 
   function applyTheme() {
-    root.dataset.theme = override || systemTheme();
-    colorScheme.content = override || "light dark";
+    const theme = override || systemTheme();
+    root.dataset.theme = theme;
+    if (colorScheme) colorScheme.content = override || "light dark";
     // The first matching theme-color controls the browser toolbar.
-    darkThemeColor.media = root.dataset.theme === "dark" ? "all" : "not all";
+    if (darkThemeColor) darkThemeColor.media = theme === "dark" ? "all" : "not all";
+    if (themeSwitch) {
+      const label = theme === "dark"
+        ? themeSwitch.dataset.labelLight
+        : themeSwitch.dataset.labelDark;
+      if (label) {
+        themeSwitch.setAttribute("aria-label", label);
+        themeSwitch.setAttribute("title", label);
+      }
+    }
   }
 
   applyTheme();
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.dataset.themeReady = "true";
+    });
+  });
 
   system.addEventListener("change", () => {
     override = null;
@@ -35,9 +51,11 @@
     if (override === null) applyTheme();
   });
 
-  themeSwitch.addEventListener("click", () => {
-    const next = root.dataset.theme === "light" ? "dark" : "light";
-    override = next === systemTheme() ? null : next;
-    applyTheme();
-  });
+  if (themeSwitch) {
+    themeSwitch.addEventListener("click", () => {
+      const next = root.dataset.theme === "light" ? "dark" : "light";
+      override = next === systemTheme() ? null : next;
+      applyTheme();
+    });
+  }
 })();

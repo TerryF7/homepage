@@ -41,7 +41,7 @@
           <li><a class="hero-link-pill" href="{{ .Params.resume | relURL }}">{{ partial "icon.html" "resume" }}{{ T "resume" }}</a></li>
         {{ end }}
       {{ end }}
-      <li><a class="hero-link-pill contact-primary" href="mailto:{{ site.Params.email }}">{{ partial "icon.html" "email" }}{{ T "email" }}</a></li>
+      <li><a class="hero-link-pill" href="mailto:{{ site.Params.email }}">{{ partial "icon.html" "email" }}{{ T "email" }}</a></li>
       {{ range site.Params.profiles }}
         <li>
           <a class="hero-link-pill" href="{{ .url }}" rel="me">
