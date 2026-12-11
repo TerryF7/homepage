@@ -9,7 +9,5 @@
     </main>
     {{ partial "footer.html" . }}
   </div>
-  {{ $theme := resources.Get "js/theme.js" | minify }}
-  <script>{{ $theme.Content | safeJS }}</script>
 </body>
 </html>

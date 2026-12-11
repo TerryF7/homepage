@@ -1,16 +1,31 @@
 (() => {
-  const legacyKey = "homepage-theme";
+  const storageKey = "homepage-theme";
   const system = window.matchMedia("(prefers-color-scheme: dark)");
   const root = document.documentElement;
   const colorScheme = document.querySelector('meta[name="color-scheme"]');
   const darkThemeColor = document.querySelector('meta[name="theme-color"][media]');
-  const themeSwitch = document.querySelector("[data-theme-switch]");
+  let themeSwitch;
   let override = null;
 
-  try {
-    localStorage.removeItem(legacyKey);
-  } catch {
-    // Ignore when browser storage is unavailable.
+  function restoreTheme() {
+    try {
+      const saved = sessionStorage.getItem(storageKey);
+      override = saved === "light" || saved === "dark" ? saved : null;
+    } catch {
+      // Keep the in-memory choice when storage is blocked.
+    }
+    applyTheme();
+  }
+
+  function setTheme(theme) {
+    override = theme === systemTheme() ? null : theme;
+    try {
+      if (override) sessionStorage.setItem(storageKey, override);
+      else sessionStorage.removeItem(storageKey);
+    } catch {
+      // The switch still works without storage.
+    }
+    applyTheme();
   }
 
   function systemTheme() {
@@ -34,28 +49,23 @@
     }
   }
 
-  applyTheme();
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      root.dataset.themeReady = "true";
-    });
+  // Apply the tab's choice before the stylesheet loads to avoid a flash.
+  restoreTheme();
+  system.addEventListener("change", () => setTheme(null));
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) restoreTheme();
   });
 
-  system.addEventListener("change", () => {
-    override = null;
+  document.addEventListener("DOMContentLoaded", () => {
+    themeSwitch = document.querySelector("[data-theme-switch]");
     applyTheme();
-  });
-
-  window.addEventListener("pageshow", () => {
-    if (override === null) applyTheme();
-  });
-
-  if (themeSwitch) {
-    themeSwitch.addEventListener("click", () => {
-      const next = root.dataset.theme === "light" ? "dark" : "light";
-      override = next === systemTheme() ? null : next;
-      applyTheme();
+    themeSwitch?.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "light" ? "dark" : "light");
     });
-  }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        root.dataset.themeReady = "true";
+      });
+    });
+  });
 })();

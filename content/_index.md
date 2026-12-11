@@ -1,6 +1,6 @@
 ---
 title: Terry Feng
-description: Terry Feng’s personal homepage. A little about me and where to find me online.
+description: Terry Feng’s personal homepage.
 resume: resume-en.pdf
 resumeZh: resume-zh.pdf
 ---

@@ -4,6 +4,8 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#111111">
 <meta name="theme-color" content="#ffffff">
+{{ $theme := resources.Get "js/theme.js" | minify }}
+<script>{{ $theme.Content | safeJS }}</script>
 {{ $iconVersion := substr (sha256 (readFile "static/favicon-96x96.png")) 0 8 }}
 {{ if .IsHome }}
   <title>{{ site.Title }}</title>
@@ -13,7 +15,12 @@
   <meta property="og:title" content="{{ site.Title }}">
   <meta property="og:description" content="{{ .Description }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:image" content="{{ "web-app-manifest-512x512.png" | absURL }}?v={{ $iconVersion }}">
+  {{ $cover := resources.Get "share.png" | fingerprint }}
+  <meta property="og:image" content="{{ $cover.Permalink }}">
+  <meta property="og:image:width" content="{{ $cover.Width }}">
+  <meta property="og:image:height" content="{{ $cover.Height }}">
+  <meta property="og:image:alt" content="{{ site.Title }} · {{ .Plain | strings.TrimSpace }}">
+  <meta name="twitter:card" content="summary_large_image">
 {{ else }}
   <title>{{ replace (T "notFoundTitle") "\n" " " }} · {{ site.Title }}</title>
   <meta name="robots" content="noindex">
