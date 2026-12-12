@@ -2,7 +2,7 @@
 {{ $portrait := resources.Get "avatar.png" }}
 {{ $fallback := $portrait.Resize "256x webp q90" }}
 {{ $sources := slice }}
-{{ range slice 208 256 416 512 624 768 1024 }}
+{{ range slice 144 208 256 288 416 432 512 624 768 1024 }}
   {{ $image := $portrait.Resize (printf "%dx webp q90" .) }}
   {{ $sources = $sources | append (printf "%s %dw" $image.RelPermalink $image.Width) }}
 {{ end }}
@@ -18,7 +18,8 @@
       <img class="hero-avatar"
            src="{{ $fallback.RelPermalink }}"
            srcset="{{ delimit $sources ", " }}"
-           sizes="(orientation: landscape) and (pointer: coarse) and (max-height: 32rem) clamp(2rem, 100svh - 14rem, 9rem), (max-width: 44rem) 13rem, 16rem"
+           sizes="(height < 26.75rem) clamp(2rem, 100svh - 14rem, 9rem),
+                  (max-height: 33rem) 13rem, (max-width: 44rem) 13rem, 16rem"
            width="{{ $fallback.Width }}"
            height="{{ $fallback.Height }}"
            alt=""

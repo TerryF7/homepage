@@ -45,7 +45,7 @@
 
   /* Layout */
   --container-max: 980px;
-  --nav-height: 2.75rem;
+  --nav-height: max(44px, 2.75rem);
   --gutter: clamp(1rem, 4vw, 2.5rem);
 
   /* Light appearance */
@@ -135,6 +135,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scrollbar-color: var(--scrollbar-thumb) var(--page-bg);
+  scroll-padding-block-start: calc(var(--nav-height) + 1px);
 }
 
 body {
@@ -209,6 +210,11 @@ ul {
   flex-direction: column;
 }
 
+/* Keep the entire focus ring visible when tabbing past the sticky header. */
+.main :is(a, summary) {
+  scroll-margin-block: 0.5rem;
+}
+
 .global-nav-inner,
 .tile-inner,
 .site-footer-inner {
@@ -243,6 +249,9 @@ ul {
   align-items: center;
   gap: var(--space-xs);
   min-height: 44px;
+  margin-inline: -6px;
+  padding-inline: 6px;
+  border-radius: 8px;
   color: var(--text-primary);
   font-family: var(--font-text);
   font-size: 0.875rem;
@@ -250,6 +259,10 @@ ul {
   line-height: 1.2;
   letter-spacing: -0.016em;
   white-space: nowrap;
+}
+
+.global-nav-brand:focus-visible {
+  outline-offset: -3px;
 }
 
 .brand-avatar-frame {
@@ -323,11 +336,9 @@ ul {
 }
 
 @media (hover: hover) {
-  .global-nav-brand:hover,
   .nav-tool:hover {
     color: var(--text-primary);
   }
-
 }
 
 .nav-tool:active {
@@ -354,12 +365,16 @@ ul {
 }
 
 .profile-tile {
-  /* Flex centering distributes the remaining space above and below the profile. */
-  padding-block: 1.25rem;
+  /* Tighten the gaps continuously as the viewport drops from 36rem to 27rem. */
+  --profile-gap: clamp(0.5rem, 16svh - 3.75rem, clamp(2rem, 4svh, 2.5rem));
+  padding-block: min(1.25rem, var(--profile-gap));
 }
 
 .profile-layout {
-  gap: clamp(2rem, 4vh, 2.5rem);
+  container-type: inline-size;
+  align-self: stretch;
+  justify-content: center;
+  gap: var(--profile-gap);
 }
 
 .hero-copy {
@@ -368,7 +383,7 @@ ul {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+  font-size: clamp(2.5rem, min(1.5rem + 4vw, 15svh), 4.75rem);
   font-weight: 600;
   line-height: 1.04;
   letter-spacing: -0.012em;
@@ -377,7 +392,7 @@ ul {
 }
 
 .hero-lead {
-  margin-top: 0.65em;
+  margin-top: min(0.65em, var(--profile-gap) * 0.75);
   color: var(--hero-lead);
   font-family: var(--font-display);
   font-size: clamp(1.125rem, 1rem + 0.75vw, 1.625rem);
@@ -386,14 +401,17 @@ ul {
 }
 
 .hero-portrait {
-  width: min(100%, 16rem);
+  /* Let the text and links take their natural height before sizing the portrait. */
+  contain: size;
+  flex: 1 0 0;
+  min-height: 3rem;
+  max-height: 16rem;
   aspect-ratio: 1;
   border-radius: var(--radius-full);
   background-color: var(--color-avatar-bg);
   border: 1px solid var(--hero-portrait-border);
   box-shadow: var(--hero-portrait-shadow);
   overflow: hidden;
-  flex: none;
 }
 
 .hero-links {
@@ -434,9 +452,9 @@ ul {
 
 .hero-link-pill {
   width: 100%;
-  gap: 7px;
+  gap: clamp(3px, 7cqi - 1rem, 7px);
   min-height: 44px;
-  padding: 0.65rem 1rem;
+  padding: 0.65rem clamp(0.375rem, 15cqi - 2.25rem, 1rem);
   background-color: transparent;
   color: var(--secondary-button-color);
   border: 1px solid currentColor;
@@ -637,12 +655,10 @@ ul {
       visibility 0s;
   }
 
+  /* Outlined links swap ink and fill together to keep their labels legible. */
   .btn-primary,
-  .hero-link-pill {
-    transition:
-      background-color 160ms var(--ease-apple),
-      border-color 160ms var(--ease-apple),
-      color 160ms var(--ease-apple);
+  .hero-links > li:first-child .hero-link-pill {
+    transition: background-color 160ms var(--ease-apple);
   }
 
   .resume-menu summary::after {
@@ -738,7 +754,7 @@ ul {
 
 @media (max-width: 44rem) {
   .hero-portrait {
-    width: min(100%, 13rem);
+    max-height: min(13rem, 100cqi);
   }
 
   .site-footer-inner {
@@ -746,35 +762,16 @@ ul {
   }
 }
 
-/* When the full footer cannot fit, start it below the first screen. */
-@media (max-height: 35rem), (width > 44rem) and (max-height: 40rem) {
+/* Reserve the first screen for the profile on very short viewports. */
+@media (height < 26.75rem) {
   .profile-tile {
+    --profile-gap: clamp(0.25rem, 10svh - 1.5rem, 0.5rem);
     min-height: calc(100svh - var(--nav-height) - 1px);
-  }
-}
-
-@media (orientation: landscape) and (pointer: coarse) and (max-height: 32rem) {
-  .profile-tile {
-    padding-block: 2svh;
-  }
-
-  @media (min-height: 26.75rem) {
-    .profile-tile {
-      min-height: auto;
-    }
-  }
-
-  .profile-layout {
-    gap: 2svh;
-  }
-
-  .hero-lead {
-    margin-top: 0.25em;
   }
 
   .hero-portrait {
-    /* Reserve vertical space for the navigation, profile text and contact links. */
-    width: clamp(2rem, 100svh - 14rem, 9rem);
+    min-height: 2rem;
+    max-height: clamp(2rem, 100svh - 14rem, 9rem);
   }
 }
 
@@ -786,8 +783,15 @@ ul {
   }
 }
 
-@media (max-width: 22rem) {
-  .hero-link-pill {
-    padding-inline: 0.625rem;
+/* A 320px viewport with 16px gutters and a 17px scrollbar leaves 271px. */
+@container (width <= 16.875rem) {
+  .hero-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr));
+    width: 100%;
+  }
+
+  .hero-links > li:first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
   }
 }
