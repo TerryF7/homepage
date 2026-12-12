@@ -56,10 +56,14 @@
     if (event.persisted) restoreTheme();
   });
 
-  document.addEventListener("DOMContentLoaded", () => {
+  // Bind as soon as the parser reaches the button, even if later scripts stall.
+  const headerObserver = new MutationObserver(() => {
     themeSwitch = document.querySelector("[data-theme-switch]");
+    if (!themeSwitch) return;
+    headerObserver.disconnect();
+
     applyTheme();
-    themeSwitch?.addEventListener("click", () => {
+    themeSwitch.addEventListener("click", () => {
       setTheme(root.dataset.theme === "light" ? "dark" : "light");
     });
     requestAnimationFrame(() => {
@@ -68,4 +72,5 @@
       });
     });
   });
+  headerObserver.observe(root, { childList: true, subtree: true });
 })();
