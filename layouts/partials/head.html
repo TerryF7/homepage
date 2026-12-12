@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="{{ site.Title }} · {{ .Plain | strings.TrimSpace }}">
   <meta name="twitter:card" content="summary_large_image">
 {{ else }}
-  <title>{{ replace (T "notFoundTitle") "\n" " " }} · {{ site.Title }}</title>
+  <title>{{ T "notFoundTitle" }} · {{ site.Title }}</title>
   <meta name="robots" content="noindex">
 {{ end }}
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="{{ "favicon.ico" | relURL }}?v={{ $iconVersion }}">
