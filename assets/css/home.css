@@ -10,7 +10,8 @@
 
   /* Text & Ink */
   --color-ink: #1d1d1f;
-  --color-ink-muted-80: #333333;
+  --icon-light: #333333;
+  --icon-dark: #a1a1a6;
   --color-muted-light: rgba(0, 0, 0, 0.56);
   --color-muted-dark: rgba(255, 255, 255, 0.56);
 
@@ -18,6 +19,8 @@
   --color-canvas: #ffffff;
   --color-canvas-parchment: #f5f5f7;
   --color-avatar-bg: #e8e8ed;
+  --nav-light: rgba(255, 255, 255, 0.92);
+  --nav-dark: rgba(28, 28, 30, 0.78);
 
   /* Typography */
   --font-display: "SF Pro Display", system-ui, -apple-system, BlinkMacSystemFont,
@@ -47,11 +50,11 @@
   --gutter: clamp(1rem, 4vw, 2.5rem);
 
   /* Light appearance */
-  --nav-bg: rgba(255, 255, 255, 0.92);
+  --nav-bg: var(--nav-light);
   --nav-bg-solid: var(--color-canvas);
   --text-primary: var(--color-ink);
   --text-muted: var(--color-muted-light);
-  --icon-color: var(--color-ink-muted-80);
+  --icon-color: var(--icon-light);
   --nav-border: transparent;
   --page-bg: var(--color-canvas-parchment);
   --scrollbar-thumb: #76767c;
@@ -71,11 +74,11 @@
 /* Follow the system even when JavaScript is disabled. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --nav-bg: rgba(28, 28, 30, 0.78);
+    --nav-bg: var(--nav-dark);
     --nav-bg-solid: #1c1c1e;
     --text-primary: var(--color-canvas-parchment);
     --text-muted: var(--color-muted-dark);
-    --icon-color: #a1a1a6;
+    --icon-color: var(--icon-dark);
     --nav-border: rgba(255, 255, 255, 0.06);
     --page-bg: #111111;
 
@@ -91,11 +94,11 @@
 /* An explicit appearance overrides the system. */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --nav-bg: rgba(28, 28, 30, 0.78);
+  --nav-bg: var(--nav-dark);
   --nav-bg-solid: #1c1c1e;
   --text-primary: var(--color-canvas-parchment);
   --text-muted: var(--color-muted-dark);
-  --icon-color: #a1a1a6;
+  --icon-color: var(--icon-dark);
   --nav-border: rgba(255, 255, 255, 0.06);
   --page-bg: #111111;
 
@@ -506,22 +509,38 @@ ul {
   letter-spacing: -0.01em;
 }
 
-/* Motion — apple.com restrained critically-damped easing (zero button shrink, zero bounce) */
+/* A single transition keeps the nav and labels in sync, even on reversal. */
+@property --nav-shade {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  /* Apple Developer's local navigation surface and title change together. */
-  [data-theme-ready="true"] .global-nav {
-    --nav-theme-transition: 240ms cubic-bezier(0.28, 0.11, 0.32, 1);
-    transition:
-      background-color var(--nav-theme-transition),
-      border-bottom-color var(--nav-theme-transition);
-  }
+  @supports (color: color-mix(in srgb, black, white round(50%, 100%))) {
+    .global-nav {
+      /* The translucent surface reaches middle gray at different points over each page color. */
+      --ink-pivot: 77%;
+    }
 
-  [data-theme-ready="true"] .global-nav-brand {
-    transition: color var(--nav-theme-transition);
-  }
+    [data-theme="dark"] .global-nav {
+      --nav-shade: 100%;
+      --ink-pivot: 56%;
+    }
 
-  [data-theme-ready="true"] .nav-tool {
-    transition: color 320ms cubic-bezier(0.4, 0, 0.6, 1);
+    [data-theme-ready="true"] .global-nav {
+      --nav-bg: color-mix(in srgb, var(--nav-light), var(--nav-dark) var(--nav-shade));
+      --light-ink: round(nearest, 50% + var(--nav-shade) - var(--ink-pivot), 100%);
+      --label: color-mix(in srgb, var(--color-ink), var(--color-canvas-parchment) var(--light-ink));
+      --icon: color-mix(in srgb, var(--icon-light), var(--icon-dark) var(--light-ink));
+      /* Use black or white through the middle of the fade, then restore the resting colors. */
+      --ink: color-mix(in srgb, black, white var(--light-ink));
+      --boost: min(100%, var(--nav-shade) * 5, (100% - var(--nav-shade)) * 5);
+      --text-primary: color-mix(in srgb, var(--label), var(--ink) var(--boost));
+      --icon-color: color-mix(in srgb, var(--icon), var(--ink) var(--boost));
+      --nav-timing: 240ms cubic-bezier(0.28, 0.11, 0.32, 1);
+      transition: --nav-shade var(--nav-timing), border-bottom-color var(--nav-timing);
+    }
   }
 
   [data-theme-ready="true"] .theme-icon {
@@ -550,6 +569,10 @@ ul {
     background-color: var(--nav-bg-solid);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
+  }
+
+  [data-theme-ready="true"] .global-nav {
+    transition: none;
   }
 }
 
