@@ -38,10 +38,8 @@
   /* Motion (apple.com smooth critically-damped deceleration, zero bounce) */
   --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* Elevation (single product shadow for hero imagery; menus use soft float) */
+  /* Elevation */
   --shadow-product: 0 12px 32px -16px rgba(29, 29, 31, 0.24);
-  --shadow-menu: 0 1px 2px rgba(15, 23, 42, 0.06),
-    0 12px 32px -8px rgba(15, 23, 42, 0.14);
 
   /* Layout */
   --container-max: 980px;
@@ -54,8 +52,6 @@
   --text-primary: var(--color-ink);
   --text-muted: var(--color-muted-light);
   --icon-color: var(--color-ink-muted-80);
-  --nav-tool-hover-bg: var(--color-canvas-parchment);
-  --control-active-bg: rgba(0, 0, 0, 0.08);
   --nav-border: transparent;
   --page-bg: var(--color-canvas-parchment);
   --scrollbar-thumb: #76767c;
@@ -64,8 +60,6 @@
   --hero-portrait-border: transparent;
   --hero-portrait-shadow: var(--shadow-product);
   --secondary-button-color: #0066cc;
-  --menu-bg: var(--color-canvas);
-  --menu-border: rgba(15, 23, 42, 0.09);
 
   --footer-hairline: rgba(0, 0, 0, 0.16);
 }
@@ -82,8 +76,6 @@
     --text-primary: var(--color-canvas-parchment);
     --text-muted: var(--color-muted-dark);
     --icon-color: #a1a1a6;
-    --nav-tool-hover-bg: rgba(255, 255, 255, 0.08);
-    --control-active-bg: rgba(255, 255, 255, 0.14);
     --nav-border: rgba(255, 255, 255, 0.06);
     --page-bg: #111111;
 
@@ -91,10 +83,6 @@
     --hero-portrait-border: rgba(255, 255, 255, 0.14);
     --hero-portrait-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
     --secondary-button-color: #2997ff;
-    --menu-bg: #242426;
-    --menu-border: rgba(255, 255, 255, 0.08);
-    --shadow-menu: 0 2px 6px rgba(0, 0, 0, 0.28),
-      0 16px 36px -8px rgba(0, 0, 0, 0.52);
 
     --footer-hairline: rgba(255, 255, 255, 0.24);
   }
@@ -108,8 +96,6 @@
   --text-primary: var(--color-canvas-parchment);
   --text-muted: var(--color-muted-dark);
   --icon-color: #a1a1a6;
-  --nav-tool-hover-bg: rgba(255, 255, 255, 0.08);
-  --control-active-bg: rgba(255, 255, 255, 0.14);
   --nav-border: rgba(255, 255, 255, 0.06);
   --page-bg: #111111;
 
@@ -117,10 +103,6 @@
   --hero-portrait-border: rgba(255, 255, 255, 0.14);
   --hero-portrait-shadow: 0 14px 40px rgba(0, 0, 0, 0.42);
   --secondary-button-color: #2997ff;
-  --menu-bg: #242426;
-  --menu-border: rgba(255, 255, 255, 0.08);
-  --shadow-menu: 0 2px 6px rgba(0, 0, 0, 0.28),
-    0 16px 36px -8px rgba(0, 0, 0, 0.52);
 
   --footer-hairline: rgba(255, 255, 255, 0.24);
 }
@@ -476,106 +458,6 @@ ul {
   flex: none;
 }
 
-/* Résumé Disclosure Menu (Concentric 16px outer / 5px inset / 11px item) */
-.resume-menu {
-  position: relative;
-  width: 100%;
-}
-
-.resume-menu::details-content {
-  transition: content-visibility 180ms;
-  transition-behavior: allow-discrete;
-}
-
-.resume-menu summary {
-  list-style: none;
-}
-
-.resume-menu summary::-webkit-details-marker {
-  display: none;
-}
-
-.resume-menu summary::after {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border: solid currentColor;
-  border-width: 0 1.25px 1.25px 0;
-  transform: translateY(-2px) rotate(45deg);
-}
-
-.resume-menu[open] summary::after {
-  transform: translateY(2px) rotate(225deg);
-}
-
-.resume-options {
-  --menu-gap: 8px;
-  position: absolute;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-  z-index: 2;
-  top: calc(100% + var(--menu-gap));
-  inset-inline-start: 0;
-  width: 100%;
-  min-inline-size: max(100%, 116px);
-  padding: 5px;
-  background: var(--menu-bg);
-  border: 1px solid var(--menu-border);
-  border-radius: 16px;
-  box-shadow: var(--shadow-menu);
-  opacity: 0;
-  transform: translateY(-4px);
-  pointer-events: none;
-}
-
-.resume-menu[open] .resume-options {
-  opacity: 1;
-  transform: translateY(0);
-  pointer-events: auto;
-}
-
-@starting-style {
-  .resume-menu[open] .resume-options {
-    opacity: 0;
-    transform: translateY(-4px);
-  }
-}
-
-/* Keep the gap between the trigger and the options hoverable. */
-.resume-options::before {
-  content: "";
-  position: absolute;
-  inset-inline: -1px;
-  bottom: 100%;
-  height: calc(var(--menu-gap) + 1px);
-}
-
-.resume-options a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 36px;
-  border-radius: 11px;
-  font-size: 0.875rem;
-  font-weight: 400;
-  letter-spacing: -0.016em;
-}
-
-.resume-options a:is(:hover, :focus-visible) {
-  background-color: var(--nav-tool-hover-bg);
-}
-
-.resume-options a:active {
-  background-color: var(--control-active-bg);
-}
-
-@media (any-pointer: coarse) {
-  .resume-options a {
-    min-height: 44px;
-  }
-}
-
 @media (hover: hover) {
   .btn-primary:hover,
   .hero-link-pill:hover {
@@ -660,46 +542,6 @@ ul {
   .hero-links > li:first-child .hero-link-pill {
     transition: background-color 160ms var(--ease-apple);
   }
-
-  .resume-menu summary::after {
-    transition: transform 200ms var(--ease-apple);
-  }
-
-  .resume-options {
-    transition:
-      opacity 160ms var(--ease-apple),
-      transform 180ms var(--ease-apple);
-  }
-
-  .resume-menu[open] .resume-options {
-    transition:
-      opacity 180ms ease-out,
-      transform 220ms var(--ease-apple);
-  }
-
-  .resume-options a {
-    transition: background-color 160ms var(--ease-apple);
-  }
-}
-
-/* Reduced Motion — Fast opacity-only menu fade */
-@media (prefers-reduced-motion: reduce) {
-  .resume-menu::details-content {
-    transition: content-visibility 100ms;
-    transition-behavior: allow-discrete;
-  }
-
-  .resume-options {
-    transform: none;
-    transition: opacity 100ms linear;
-  }
-
-  @starting-style {
-    .resume-menu[open] .resume-options {
-      opacity: 0;
-      transform: none;
-    }
-  }
 }
 
 /* Accessibility: Reduced Transparency & High Contrast */
@@ -717,8 +559,7 @@ ul {
   }
 
   .hero-link-pill,
-  .global-nav,
-  .resume-options {
+  .global-nav {
     border-color: currentColor;
   }
 
@@ -734,8 +575,7 @@ ul {
 
 @media (forced-colors: active) {
   .hero-link-pill,
-  .btn-primary,
-  .resume-options {
+  .btn-primary {
     border: 1px solid ButtonText;
     box-shadow: none;
   }

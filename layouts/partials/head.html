@@ -29,5 +29,10 @@
 <link rel="icon" type="image/png" sizes="96x96" href="{{ "favicon-96x96.png" | relURL }}?v={{ $iconVersion }}">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}?v={{ $iconVersion }}">
 <link rel="manifest" href="{{ "site.webmanifest" | relURL }}?v={{ $iconVersion }}">
-{{ $css := resources.Get "css/home.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+{{/* Keep the first render independent of a separate stylesheet request. */}}
+{{ $css := resources.Get "css/home.css" | minify }}
+<style>{{ $css.Content | safeCSS }}</style>
+{{ if and .IsHome site.Params.showResume site.Params.showChineseResume }}
+  {{ $menuCSS := resources.Get "css/resume-menu.css" | minify }}
+  <style>{{ $menuCSS.Content | safeCSS }}</style>
+{{ end }}
